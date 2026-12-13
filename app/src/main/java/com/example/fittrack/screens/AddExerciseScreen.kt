@@ -1,0 +1,690 @@
+package com.example.fittrack.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val exerciseList = listOf(
+    "Bench Press (Barbell)",
+    "Bench Press (Dumbbell)",
+    "Bench Press (Smith Machine)",
+    "Bench Press (Machine)",
+    "Incline Bench Press (Barbell)",
+    "Incline Bench Press (Dumbbell)",
+    "Incline Bench Press (Smith Machine)",
+    "Incline Bench Press (Machine)",
+    "Decline Bench Press (Barbell)",
+    "Decline Bench Press (Dumbbell)",
+    "Decline Bench Press (Smith Machine)",
+    "Chest Fly (Dumbbell)",
+    "Chest Fly (Cable)",
+    "Chest Fly (Machine)",
+    "Incline Chest Fly (Dumbbell)",
+    "Incline Chest Fly (Cable)",
+    "Decline Chest Fly (Dumbbell)",
+    "Decline Chest Fly (Cable)",
+    "Cable Crossover (Cable High-to-Low)",
+    "Cable Crossover (Cable Low-to-High)",
+    "Cable Crossover (Cable Mid)",
+    "Chest Press (Machine)",
+    "Chest Press (Plate-Loaded Machine)",
+    "Chest Press (Single-Arm Machine)",
+    "Push-Up (Bodyweight)",
+    "Push-Up (Weighted)",
+    "Push-Up (Resistance Band)",
+    "Chest Dip (Bodyweight)",
+    "Chest Dip (Assisted Machine)",
+    "Chest Dip (Weighted)",
+    "Pullover (Dumbbell)",
+    "Pullover (Cable)",
+    "Pullover (Machine)",
+    "Squeeze Press (Dumbbell)",
+    "Hex Press (Dumbbell)",
+    "Floor Press (Barbell)",
+    "Floor Press (Dumbbell)",
+    "Landmine Press (Barbell)",
+    "Lat Pulldown (Cable)",
+    "Lat Pulldown (Machine)",
+    "Lat Pulldown (Close-Grip Cable)",
+    "Lat Pulldown (Wide-Grip Cable)",
+    "Pull-Up (Bodyweight)",
+    "Pull-Up (Assisted Machine)",
+    "Pull-Up (Weighted)",
+    "Chin-Up (Bodyweight)",
+    "Chin-Up (Assisted Machine)",
+    "Chin-Up (Weighted)",
+    "Bent-Over Row (Barbell)",
+    "Bent-Over Row (Dumbbell)",
+    "Chest-Supported Row (Dumbbell)",
+    "Chest-Supported Row (Machine)",
+    "Seated Cable Row (Cable)",
+    "Seated Cable Row (Close-Grip Cable)",
+    "Seated Cable Row (Wide-Grip Cable)",
+    "One-Arm Row (Dumbbell)",
+    "One-Arm Row (Cable)",
+    "One-Arm Row (Machine)",
+    "T-Bar Row (Barbell)",
+    "T-Bar Row (Machine)",
+    "T-Bar Row (Chest-Supported Machine)",
+    "Pendlay Row (Barbell)",
+    "Inverted Row (Bodyweight)",
+    "Inverted Row (Smith Machine)",
+    "Straight-Arm Pulldown (Cable)",
+    "Straight-Arm Pulldown (Rope Cable)",
+    "Rack Pull (Barbell)",
+    "Deadlift (Barbell)",
+    "Deadlift (Trap Bar)",
+    "Deadlift (Dumbbell)",
+    "Romanian Deadlift (Barbell)",
+    "Romanian Deadlift (Dumbbell)",
+    "Back Extension (Bodyweight)",
+    "Back Extension (Weighted)",
+    "Back Extension (Machine)",
+    "Overhead Press (Barbell)",
+    "Overhead Press (Dumbbell)",
+    "Overhead Press (Smith Machine)",
+    "Arnold Press (Dumbbell)",
+    "Shoulder Press (Machine)",
+    "Shoulder Press (Dumbbell)",
+    "Lateral Raise (Dumbbell)",
+    "Lateral Raise (Cable)",
+    "Lateral Raise (Machine)",
+    "Front Raise (Dumbbell)",
+    "Front Raise (Cable)",
+    "Front Raise (Plate)",
+    "Rear Delt Fly (Dumbbell)",
+    "Rear Delt Fly (Cable)",
+    "Rear Delt Fly (Machine)",
+    "Face Pull (Cable)",
+    "Face Pull (Rope Cable)",
+    "Upright Row (Barbell)",
+    "Upright Row (Dumbbell)",
+    "Upright Row (Cable)",
+    "Shrug (Barbell)",
+    "Shrug (Dumbbell)",
+    "Shrug (Smith Machine)",
+    "Landmine Shoulder Press (Barbell)",
+    "Y Raise (Dumbbell)",
+    "Y Raise (Cable)",
+    "Reverse Pec Deck (Machine)",
+    "Lu Raise (Dumbbell)",
+    "Scaption Raise (Dumbbell)",
+    "Scaption Raise (Cable)",
+    "Biceps Curl (Barbell)",
+    "Biceps Curl (EZ Bar)",
+    "Biceps Curl (Dumbbell)",
+    "Biceps Curl (Cable)",
+    "Biceps Curl (Machine)",
+    "Hammer Curl (Dumbbell)",
+    "Hammer Curl (Cable)",
+    "Hammer Curl (Rope Cable)",
+    "Preacher Curl (EZ Bar)",
+    "Preacher Curl (Dumbbell)",
+    "Preacher Curl (Machine)",
+    "Concentration Curl (Dumbbell)",
+    "Incline Curl (Dumbbell)",
+    "Spider Curl (EZ Bar)",
+    "Spider Curl (Dumbbell)",
+    "Reverse Curl (Barbell)",
+    "Reverse Curl (EZ Bar)",
+    "Reverse Curl (Cable)",
+    "Zottman Curl (Dumbbell)",
+    "Bayesian Curl (Cable)",
+    "Drag Curl (Barbell)",
+    "Drag Curl (EZ Bar)",
+    "Cross-Body Curl (Dumbbell)",
+    "High Cable Curl (Cable)",
+    "Triceps Pushdown (Cable)",
+    "Triceps Pushdown (Rope Cable)",
+    "Triceps Pushdown (Straight-Bar Cable)",
+    "Overhead Triceps Extension (Dumbbell)",
+    "Overhead Triceps Extension (Cable)",
+    "Overhead Triceps Extension (EZ Bar)",
+    "Skull Crusher (EZ Bar)",
+    "Skull Crusher (Dumbbell)",
+    "Close-Grip Bench Press (Barbell)",
+    "Close-Grip Bench Press (Smith Machine)",
+    "Triceps Kickback (Dumbbell)",
+    "Triceps Kickback (Cable)",
+    "JM Press (Barbell)",
+    "JM Press (Smith Machine)",
+    "Bench Dip (Bodyweight)",
+    "Bench Dip (Weighted)",
+    "Diamond Push-Up (Bodyweight)",
+    "Lying Triceps Extension (EZ Bar)",
+    "Lying Triceps Extension (Dumbbell)",
+    "Single-Arm Pushdown (Cable)",
+    "Squat (Barbell)",
+    "Squat (Dumbbell)",
+    "Squat (Smith Machine)",
+    "Front Squat (Barbell)",
+    "Front Squat (Smith Machine)",
+    "Goblet Squat (Dumbbell)",
+    "Goblet Squat (Kettlebell)",
+    "Hack Squat (Machine)",
+    "Leg Press (Machine)",
+    "Leg Press (Single-Leg Machine)",
+    "Leg Extension (Machine)",
+    "Walking Lunge (Bodyweight)",
+    "Walking Lunge (Dumbbell)",
+    "Walking Lunge (Barbell)",
+    "Reverse Lunge (Bodyweight)",
+    "Reverse Lunge (Dumbbell)",
+    "Bulgarian Split Squat (Bodyweight)",
+    "Bulgarian Split Squat (Dumbbell)",
+    "Bulgarian Split Squat (Smith Machine)",
+    "Step-Up (Bodyweight)",
+    "Step-Up (Dumbbell)",
+    "Sissy Squat (Bodyweight)",
+    "Sissy Squat (Machine)",
+    "Wall Sit (Bodyweight)",
+    "Wall Sit (Weighted)",
+    "Cyclist Squat (Dumbbell)",
+    "Cyclist Squat (Smith Machine)",
+    "Sumo Squat (Dumbbell)",
+    "Sumo Squat (Kettlebell)",
+    "Leg Curl (Lying Machine)",
+    "Leg Curl (Seated Machine)",
+    "Leg Curl (Standing Machine)",
+    "Romanian Deadlift (Smith Machine)",
+    "Stiff-Leg Deadlift (Barbell)",
+    "Stiff-Leg Deadlift (Dumbbell)",
+    "Good Morning (Barbell)",
+    "Good Morning (Smith Machine)",
+    "Nordic Hamstring Curl (Bodyweight)",
+    "Nordic Hamstring Curl (Assisted)",
+    "Glute-Ham Raise (Bodyweight)",
+    "Glute-Ham Raise (Weighted)",
+    "Cable Pull-Through (Cable)",
+    "Single-Leg Romanian Deadlift (Dumbbell)",
+    "Single-Leg Romanian Deadlift (Kettlebell)",
+    "Kettlebell Swing (Kettlebell)",
+    "Hip Thrust (Barbell)",
+    "Hip Thrust (Dumbbell)",
+    "Hip Thrust (Smith Machine)",
+    "Hip Thrust (Machine)",
+    "Glute Bridge (Bodyweight)",
+    "Glute Bridge (Barbell)",
+    "Glute Bridge (Dumbbell)",
+    "Cable Kickback (Cable)",
+    "Hip Abduction (Machine)",
+    "Hip Abduction (Cable)",
+    "Hip Abduction (Resistance Band)",
+    "Frog Pump (Bodyweight)",
+    "Frog Pump (Weighted)",
+    "Donkey Kick (Bodyweight)",
+    "Donkey Kick (Cable)",
+    "Fire Hydrant (Bodyweight)",
+    "Fire Hydrant (Resistance Band)",
+    "Reverse Hyperextension (Machine)",
+    "Reverse Hyperextension (Bodyweight)",
+    "45-Degree Hip Extension (Bodyweight)",
+    "45-Degree Hip Extension (Weighted)",
+    "Standing Calf Raise (Machine)",
+    "Standing Calf Raise (Dumbbell)",
+    "Standing Calf Raise (Smith Machine)",
+    "Seated Calf Raise (Machine)",
+    "Seated Calf Raise (Dumbbell)",
+    "Leg Press Calf Raise (Machine)",
+    "Donkey Calf Raise (Machine)",
+    "Donkey Calf Raise (Weighted)",
+    "Single-Leg Calf Raise (Bodyweight)",
+    "Single-Leg Calf Raise (Dumbbell)",
+    "Tibialis Raise (Bodyweight)",
+    "Tibialis Raise (Machine)",
+    "Crunch (Bodyweight)",
+    "Crunch (Cable)",
+    "Crunch (Machine)",
+    "Reverse Crunch (Bodyweight)",
+    "Reverse Crunch (Bench)",
+    "Hanging Knee Raise (Bodyweight)",
+    "Hanging Knee Raise (Captain's Chair)",
+    "Hanging Leg Raise (Bodyweight)",
+    "Cable Crunch (Cable)",
+    "Cable Crunch (Rope Cable)",
+    "Ab Wheel Rollout (Ab Wheel)",
+    "Plank (Bodyweight)",
+    "Plank (Weighted)",
+    "Side Plank (Bodyweight)",
+    "Side Plank (Weighted)",
+    "Decline Sit-Up (Bodyweight)",
+    "Decline Sit-Up (Weighted)",
+    "V-Up (Bodyweight)",
+    "Russian Twist (Bodyweight)",
+    "Russian Twist (Medicine Ball)",
+    "Pallof Press (Cable)",
+    "Pallof Press (Resistance Band)",
+    "Wrist Curl (Barbell)",
+    "Wrist Curl (Dumbbell)",
+    "Wrist Curl (Cable)",
+    "Reverse Wrist Curl (Barbell)",
+    "Reverse Wrist Curl (Dumbbell)",
+    "Farmer's Carry (Dumbbell)",
+    "Farmer's Carry (Kettlebell)",
+    "Farmer's Carry (Trap Bar)",
+    "Dead Hang (Bodyweight)",
+    "Plate Pinch (Weight Plate)",
+    "Wrist Roller (Wrist Roller)",
+    "Pronation and Supination (Dumbbell)",
+    "Pronation and Supination (Cable)",
+    "Hip Adduction (Machine)",
+    "Hip Adduction (Cable)",
+    "Hip Adduction (Resistance Band)",
+    "Copenhagen Plank (Bodyweight)",
+    "Standing Cable Adduction (Cable)",
+    "Lateral Lunge (Bodyweight)",
+    "Lateral Lunge (Dumbbell)",
+    "Lateral Lunge (Kettlebell)",
+    "Clamshell (Bodyweight)",
+    "Clamshell (Resistance Band)",
+    "Lateral Band Walk (Resistance Band)",
+    "Standing Cable Abduction (Cable)",
+    "Reverse Fly (Dumbbell)",
+    "Reverse Fly (Cable)",
+    "Reverse Fly (Machine)",
+    "Prone Y Raise (Dumbbell)",
+    "Prone Y Raise (Bodyweight)",
+    "Prone T Raise (Dumbbell)",
+    "Prone T Raise (Bodyweight)",
+    "Scapular Retraction (Cable)",
+    "Scapular Retraction (Resistance Band)",
+    "Shrug (Machine)",
+    "Incline Push-Up (Bodyweight)",
+    "Incline Push-Up (Weighted)",
+    "Decline Push-Up (Bodyweight)",
+    "Decline Push-Up (Weighted)",
+    "Single-Arm Cable Press (Cable)",
+    "Standing Cable Press (Cable)",
+    "Meadows Row (Barbell)",
+    "Seal Row (Barbell)",
+    "Seal Row (Dumbbell)",
+    "Kneeling Single-Arm Pulldown (Cable)",
+    "Neutral-Grip Pulldown (Cable)",
+    "Neutral-Grip Pulldown (Machine)",
+    "Cable External Rotation (Cable)",
+    "Dumbbell External Rotation (Dumbbell)",
+    "21s Curl (Barbell)",
+    "21s Curl (EZ Bar)",
+    "21s Curl (Dumbbell)",
+    "Bayesian Hammer Curl (Cable)",
+    "Tate Press (Dumbbell)",
+    "PJR Pullover (EZ Bar)",
+    "PJR Pullover (Dumbbell)",
+    "Box Squat (Barbell)",
+    "Box Squat (Smith Machine)",
+    "Pause Squat (Barbell)",
+    "Tempo Squat (Barbell)",
+    "Tempo Squat (Dumbbell)",
+    "Curtsy Lunge (Bodyweight)",
+    "Curtsy Lunge (Dumbbell)",
+    "Lateral Step-Up (Bodyweight)",
+    "Lateral Step-Up (Dumbbell)",
+    "Slider Leg Curl (Slider)",
+    "Slider Leg Curl (Bodyweight)",
+    "Banded Leg Curl (Resistance Band)",
+    "B-Stance Hip Thrust (Barbell)",
+    "B-Stance Hip Thrust (Dumbbell)",
+    "Single-Leg Hip Thrust (Bodyweight)",
+    "Single-Leg Hip Thrust (Barbell)",
+    "Cable Hip Extension (Cable)",
+    "Seated Soleus Raise (Machine)",
+    "Seated Soleus Raise (Dumbbell)",
+    "Dead Bug (Bodyweight)",
+    "Dead Bug (Resistance Band)",
+    "Bird Dog (Bodyweight)",
+    "Woodchop (Cable)",
+    "Woodchop (Medicine Ball)",
+    "Kneeling Cable Rotation (Cable)",
+    "Towel Dead Hang (Bodyweight)",
+    "Grip Crush (Hand Gripper)",
+    "Cossack Squat (Bodyweight)",
+    "Cossack Squat (Dumbbell)",
+    "Monster Walk (Resistance Band)",
+    "Band Pull-Apart (Resistance Band)",
+    "Wall Slide (Bodyweight)",
+    "Incline Chest Press (Machine)",
+    "Incline Chest Press (Plate-Loaded Machine)",
+    "Pec Deck Fly (Machine)",
+    "Single-Arm Chest Press (Machine)",
+    "Single-Arm Chest Press (Cable)",
+    "High Row (Machine)",
+    "High Row (Plate-Loaded Machine)",
+    "Low Row (Machine)",
+    "Low Row (Cable)",
+    "Machine Lateral Raise (Machine)",
+    "Cable Rear Delt Row (Cable)",
+    "Cable Curl (Straight-Bar Cable)",
+    "Cable Curl (Rope Cable)",
+    "Cable Curl (Single-Arm Cable)",
+    "Cable Overhead Extension (Rope Cable)",
+    "Cable Overhead Extension (Single-Arm Cable)",
+    "Pendulum Squat (Machine)",
+    "Belt Squat (Machine)",
+    "Adductor Squat (Machine)",
+    "Prone Leg Curl (Machine)",
+    "Seated Leg Curl (Machine)",
+    "Glute Drive (Machine)",
+    "Abduction Kickback (Cable)",
+    "Calf Press (Machine)",
+    "Abdominal Machine Crunch (Machine)",
+    "Rotary Torso (Machine)",
+    "Cable Wrist Flexion (Cable)",
+    "Cable Wrist Extension (Cable)",
+    "Bench Press (Close-Grip Barbell)",
+    "Bench Press (Wide-Grip Barbell)",
+    "Bench Press (Neutral-Grip Dumbbell)",
+    "Incline Bench Press (Close-Grip Barbell)",
+    "Incline Bench Press (Neutral-Grip Dumbbell)",
+    "Lat Pulldown (Reverse-Grip Cable)",
+    "Lat Pulldown (Neutral-Grip Cable)",
+    "Seated Cable Row (Neutral-Grip Cable)",
+    "Seated Cable Row (Underhand Cable)",
+    "Deadlift (Sumo Barbell)",
+    "Deadlift (Deficit Barbell)",
+    "Deadlift (Block Pull Barbell)",
+    "Overhead Press (Seated Dumbbell)",
+    "Overhead Press (Standing Dumbbell)",
+    "Squat (High-Bar Barbell)",
+    "Squat (Low-Bar Barbell)",
+    "Squat (Safety-Bar)",
+    "Leg Press (Narrow-Stance Machine)",
+    "Leg Press (Wide-Stance Machine)",
+    "Romanian Deadlift (Single-Leg Barbell)",
+    "Romanian Deadlift (B-Stance Dumbbell)",
+    "Hip Thrust (Banded Barbell)",
+    "Hip Thrust (Single-Leg Bodyweight)",
+    "Paused Bench Press (Barbell)",
+    "Paused Bench Press (Dumbbell)",
+    "Tempo Bench Press (Barbell)",
+    "Tempo Bench Press (Smith Machine)",
+    "Wide-Grip Bench Press (Barbell)",
+    "Wide-Grip Bench Press (Smith Machine)",
+    "Close-Grip Chest Press (Machine)",
+    "Close-Grip Chest Press (Cable)",
+    "Single-Arm Chest Fly (Cable)",
+    "Single-Arm Chest Fly (Machine)",
+    "Standing Cable Fly (Cable)",
+    "Kneeling Cable Fly (Cable)",
+    "Resistance Band Chest Press (Resistance Band)",
+    "Medicine Ball Chest Pass (Medicine Ball)",
+    "Underhand Lat Pulldown (Cable)",
+    "Underhand Lat Pulldown (Machine)",
+    "Wide-Grip Lat Pulldown (Cable)",
+    "Wide-Grip Lat Pulldown (Machine)",
+    "Close-Grip Lat Pulldown (Cable)",
+    "Close-Grip Lat Pulldown (Machine)",
+    "Paused Barbell Row (Barbell)",
+    "Underhand Barbell Row (Barbell)",
+    "Wide-Grip Seated Row (Cable)",
+    "Wide-Grip Seated Row (Machine)",
+    "Neutral-Grip Seated Row (Cable)",
+    "Neutral-Grip Seated Row (Machine)",
+    "Single-Arm Lat Pulldown (Cable)",
+    "Kneeling Straight-Arm Pulldown (Cable)",
+    "Seated Overhead Press (Barbell)",
+    "Seated Overhead Press (Dumbbell)",
+    "Seated Overhead Press (Machine)",
+    "Push Press (Barbell)",
+    "Push Press (Dumbbell)",
+    "Behind-the-Neck Press (Barbell)",
+    "Behind-the-Neck Press (Smith Machine)",
+    "Leaning Lateral Raise (Dumbbell)",
+    "Leaning Lateral Raise (Cable)",
+    "Partial Lateral Raise (Dumbbell)",
+    "Partial Lateral Raise (Cable)",
+    "Bent-Over Rear Delt Raise (Dumbbell)",
+    "Bent-Over Rear Delt Raise (Cable)",
+    "Cable Front Raise (Cable)",
+    "Plate Front Raise (Weight Plate)",
+    "Alternating Dumbbell Curl (Dumbbell)",
+    "Seated Dumbbell Curl (Dumbbell)",
+    "Standing EZ-Bar Curl (EZ Bar)",
+    "Wide-Grip Barbell Curl (Barbell)",
+    "Close-Grip Barbell Curl (Barbell)",
+    "Cable Preacher Curl (Cable)",
+    "Machine Preacher Curl (Machine)",
+    "Rope Hammer Curl (Rope Cable)",
+    "Close-Grip Push-Up (Bodyweight)",
+    "Close-Grip Push-Up (Weighted)",
+    "Reverse-Grip Pushdown (Cable)",
+    "Rope Pushdown (Rope Cable)",
+    "V-Bar Pushdown (V-Bar Cable)",
+    "Single-Arm Overhead Extension (Dumbbell)",
+    "Single-Arm Overhead Extension (Cable)",
+    "Seated Overhead Extension (Dumbbell)",
+    "Seated Overhead Extension (EZ Bar)",
+    "Incline Skull Crusher (EZ Bar)",
+    "Incline Skull Crusher (Dumbbell)",
+    "Heel-Elevated Squat (Dumbbell)",
+    "Heel-Elevated Squat (Smith Machine)",
+    "Narrow-Stance Squat (Barbell)",
+    "Narrow-Stance Squat (Smith Machine)",
+    "Wide-Stance Squat (Barbell)",
+    "Wide-Stance Squat (Smith Machine)",
+    "Box Goblet Squat (Dumbbell)",
+    "Box Goblet Squat (Kettlebell)",
+    "Reverse Hack Squat (Machine)",
+    "Single-Leg Press (Machine)",
+    "Deficit Reverse Lunge (Dumbbell)",
+    "Front-Foot Elevated Split Squat (Dumbbell)",
+    "Front-Foot Elevated Split Squat (Bodyweight)",
+    "Single-Leg Seated Leg Curl (Machine)",
+    "Single-Leg Lying Leg Curl (Machine)",
+    "Standing Single-Leg Curl (Machine)",
+    "Banded Good Morning (Resistance Band)",
+    "Deficit Romanian Deadlift (Barbell)",
+    "Deficit Romanian Deadlift (Dumbbell)",
+    "Paused Romanian Deadlift (Barbell)",
+    "Cable Romanian Deadlift (Cable)",
+    "Banded Glute Bridge (Resistance Band)",
+    "Paused Hip Thrust (Barbell)",
+    "Paused Hip Thrust (Smith Machine)",
+    "Single-Leg Glute Bridge (Bodyweight)",
+    "Single-Leg Glute Bridge (Dumbbell)",
+    "Cable Glute Kickback (Cable)",
+    "Quadruped Hip Extension (Bodyweight)",
+    "Quadruped Hip Extension (Resistance Band)",
+    "Bench-Supported Hip Extension (Bodyweight)",
+    "Bench-Supported Hip Extension (Weighted)",
+    "Donkey Calf Raise (Bodyweight)",
+    "Bent-Knee Calf Raise (Dumbbell)",
+    "Bent-Knee Calf Raise (Machine)",
+    "Single-Leg Seated Calf Raise (Dumbbell)",
+    "Single-Leg Seated Calf Raise (Machine)",
+    "Toe Press (Machine)",
+    "Weighted Crunch (Weight Plate)",
+    "Weighted Crunch (Dumbbell)",
+    "Decline Reverse Crunch (Bench)",
+    "Hollow Body Hold (Bodyweight)",
+    "Cable Side Bend (Cable)",
+    "Weighted Sit-Up (Weight Plate)",
+    "Weighted Sit-Up (Medicine Ball)",
+    "Stability Ball Crunch (Stability Ball)",
+    "Stability Ball Rollout (Stability Ball)",
+    "Plank Shoulder Tap (Bodyweight)",
+    "Behind-the-Back Wrist Curl (Barbell)",
+    "Seated Reverse Wrist Curl (Dumbbell)",
+    "Barbell Finger Curl (Barbell)",
+    "Dumbbell Finger Curl (Dumbbell)",
+    "Suitcase Carry (Dumbbell)",
+    "Suitcase Carry (Kettlebell)",
+    "Lying Hip Adduction (Bodyweight)",
+    "Lying Hip Adduction (Ankle Weight)",
+    "Standing Band Adduction (Resistance Band)",
+    "Cable Standing Adduction (Cable)",
+    "Side-Lying Hip Abduction (Bodyweight)",
+    "Side-Lying Hip Abduction (Ankle Weight)",
+    "Quadruped Hip Abduction (Bodyweight)",
+    "Quadruped Hip Abduction (Resistance Band)",
+    "Standing Band Hip Abduction (Resistance Band)",
+    "High Cable Row (Cable)",
+    "Wide-Grip Face Pull (Cable)",
+    "Band Face Pull (Resistance Band)",
+    "Incline Bench Rear Delt Row (Dumbbell)",
+    "Prone Reverse Fly (Dumbbell)"
+)
+
+@Composable
+fun AddExerciseScreen(
+    onBack: () -> Unit,
+    onAdd: (String) -> Unit
+) {
+    var searchText by remember { mutableStateOf("") }
+
+
+    val filteredExercises = remember(searchText) {
+        exerciseList.filter { exercise ->
+            exercise.contains(searchText.trim(), ignoreCase = true)
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF101010))
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color(0xFF202020))
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(onClick = onBack) {
+                Text("Back", color = Color(0xFF078BFA))
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Text(
+                text = "Add Exercise",
+                color = Color.White,
+                fontSize = 22.sp
+            )
+        }
+
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp)
+        ) {
+            Spacer(modifier = Modifier.height(16.dp))
+
+            OutlinedTextField(
+                value = searchText,
+                onValueChange = { searchText = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = {
+                    Text("Search 500+ exercises", color = Color.Gray)
+                },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search exercises",
+                        tint = Color.Gray
+                    )
+                },
+                trailingIcon = {
+                    if (searchText.isNotEmpty()) {
+                        TextButton(onClick = { searchText = "" }) {
+                            Text("Clear", color = Color(0xFF078BFA))
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = Color(0xFF202020),
+                    unfocusedContainerColor = Color(0xFF202020),
+                    focusedBorderColor = Color(0xFF078BFA),
+                    unfocusedBorderColor = Color(0xFF404040),
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    cursorColor = Color(0xFF078BFA)
+                )
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = "${filteredExercises.size} exercises found",
+                color = Color.Gray,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(vertical = 6.dp)
+            )
+
+            if (filteredExercises.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "No exercises found",
+                        color = Color.Gray
+                    )
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(
+                        items = filteredExercises,
+                        key = { exercise -> exercise }
+                    ) { exercise ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(
+                                containerColor = Color(0xFF202020)
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = exercise,
+                                    color = Color.White,
+                                    fontSize = 15.sp,
+                                    modifier = Modifier.weight(1f)
+                                )
+
+                                Spacer(modifier = Modifier.width(8.dp))
+
+                                Button(
+                                    onClick = { onAdd(exercise) },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = Color(0xFF078BFA)
+                                    ),
+                                    shape = RoundedCornerShape(10.dp)
+                                ) {
+                                    Text("Add", color = Color.White)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
